@@ -18,7 +18,7 @@ html {
   }
 
   .type-statement {
-    @apply text-6xl md:text-7xl lg:text-8xl;
+    @apply text-[min(16vw,3.75rem)] md:text-7xl lg:text-8xl;
   }
 
   .type-section,
@@ -71,6 +71,13 @@ html {
   .type-contact,
   .type-greeting {
     line-height: 0.96;
+  }
+
+  .type-title,
+  .type-section,
+  .type-lead,
+  .type-greeting {
+    text-wrap: balance;
   }
 
   .type-subheading,
