@@ -1,47 +1,16 @@
 import EventList from "../components/EventList";
-import { groq } from "next-sanity";
+import { homeQuery } from "@/sanity/queries/home";
 import { client } from "@/sanity/lib/client";
 import EventFeatured from "../components/EventFeatured";
 import OpeningHours from "../components/OpeningHours";
 import PageTitle from "../components/PageTitle";
 
-import moment from "moment";
-import { formatISO } from "date-fns";
-import "moment-timezone";
-
-const curWeekStart = moment().tz("Europe/Berlin").startOf("week").toDate();
-const curWeekEnd = moment().tz("Europe/Berlin").endOf("week").toDate();
-const nextWeekStart = moment().tz("Europe/Berlin").add(1, "weeks").startOf("week").toDate();
-const nextWeekEnd = moment().tz("Europe/Berlin").add(1, "weeks").endOf("week").toDate();
-
-const query = groq`{
-  "globals": *[_type == "globals"][0] {
-  ...,
-  },
-  "events": {
-    "next": *[_type == "event" && dateTimeStart >= now()] {
-      ...,
-      categories[]->
-    } | order(dateTimeStart asc) [0],
-    "currentWeek": *[_type == "event" && dateTimeStart >= "${formatISO(
-      curWeekStart
-    )}" && dateTimeStart <= "${formatISO(curWeekEnd)}"] {
-      ...,
-      categories[]->
-    } | order(dateTimeStart asc),
-    "nextWeek": *[_type == "event" && dateTimeStart >= "${formatISO(
-      nextWeekStart
-    )}" && dateTimeStart <= "${formatISO(nextWeekEnd)}"] {
-      ...,
-      categories[]->
-    } | order(dateTimeStart asc),
-  }
-}`;
+import { getWeekBounds } from "@/lib/dateFormatter";
 
 export const revalidate = 60;
 
 export default async function Home() {
-  const data = await client.fetch(query);
+  const data = await client.fetch(homeQuery, getWeekBounds());
   const {
     events: { next: nextEvent, currentWeek: currentWeekEvents, nextWeek: nextWeekEvents },
     globals,
@@ -74,7 +43,7 @@ export default async function Home() {
           <div className="w-full">
             <EventList
               heading={
-                currentWeekEvents.length > 0 ? "Denne uken på Vaktbua" : "Neste uke på Vaktua"
+                currentWeekEvents.length > 0 ? "Denne uken på Vaktbua" : "Neste uke på Vaktbua"
               }
               events={eventsToList}
               seeAll

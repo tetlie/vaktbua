@@ -1,3 +1,4 @@
+import dateFormatter from "../../../lib/dateFormatter";
 import { defineField, defineType } from "sanity";
 
 export default defineType({
@@ -93,17 +94,8 @@ export default defineType({
       media: "image",
     },
     prepare(selection) {
-      const { dateTimeStart, category } = selection;
-      const date = new Date(dateTimeStart);
-      const options: Intl.DateTimeFormatOptions = {
-        weekday: "short",
-        year: "numeric",
-        month: "long",
-        day: "numeric",
-      };
-      const formattedDate = date.toLocaleDateString("en-US", options);
-
-      return { ...selection, subtitle: `${formattedDate}` };
+      const subtitle = selection.dateTimeStart ? dateFormatter(selection.dateTimeStart) : "";
+      return { ...selection, subtitle };
     },
   },
 });

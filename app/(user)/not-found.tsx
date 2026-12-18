@@ -2,8 +2,6 @@ import { groq } from "next-sanity";
 import { client } from "@/sanity/lib/client";
 import PageTitle from "../components/PageTitle";
 
-import "moment-timezone";
-
 const query = groq`{
   "globals": *[_type == "globals"][0] {
   ...,

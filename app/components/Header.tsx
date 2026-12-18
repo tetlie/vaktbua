@@ -1,3 +1,4 @@
+import { todayInOslo } from "@/lib/dateFormatter";
 import React from "react";
 import ClientSideRoute from "./ClientSideRoute";
 import { PATH_EVENTS } from "@/lib/constants/paths";
@@ -11,22 +12,14 @@ const Header = ({ globals }: Props) => {
   const { openingHours, ticketUrl } = globals;
 
   const openingHoursGreeting = () => {
-    const today = new Date();
-    const day = today.getDay();
-
-    const days = ["sunday", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday"];
-    const norwegianDays = ["søndag", "mandag", "tirsdag", "onsdag", "torsdag", "fredag", "lørdag"];
-
-    const dayTitle = norwegianDays[day];
-
-    const dayKey = days[day];
-    const hours = openingHours[dayKey as keyof typeof openingHours];
+    const [dayKey, dayTitle] = todayInOslo();
+    const hours = openingHours[dayKey];
 
     const isClosed =
       hours === "" || hours === "Stengt" || hours === "stengt" || hours === undefined;
 
     const stringStart = `I dag (${dayTitle}) er vi`;
-    const stringEnd = isClosed ? "stengt" : ` åpen ${hours}`;
+    const stringEnd = isClosed ? "stengt" : `åpne ${hours}`;
     const string = `${stringStart} ${stringEnd}`;
 
     return string;

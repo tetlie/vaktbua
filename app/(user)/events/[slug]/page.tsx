@@ -1,3 +1,4 @@
+import { formatEventTime } from "@/lib/dateFormatter";
 import { groq } from "next-sanity";
 import React from "react";
 import { client } from "@/sanity/lib/client";
@@ -51,17 +52,6 @@ export async function generateStaticParams() {
   }));
 }
 
-function dateFormatter(date: any) {
-  const options: Intl.DateTimeFormatOptions = {
-    year: "numeric",
-    month: "long",
-    day: "numeric",
-    hour: "2-digit",
-    minute: "2-digit",
-  };
-  return new Date(date).toLocaleDateString("no-NO", options);
-}
-
 const Event = async ({ params }: Props) => {
   const { slug } = await params;
   const event: Event = await client.fetch(query, { slug });
@@ -99,7 +89,7 @@ const Event = async ({ params }: Props) => {
             ))}
           </div>
 
-          <p className="leading-0">{dateFormatter(event.dateTimeStart)}</p>
+          <p className="leading-0">{formatEventTime(event.dateTimeStart)}</p>
         </div>
         <div className="relative w-full mx-auto mt-5 overflow-hidden transition-transform duration-200 ease-out lg:mt-10 aspect-2/3 md:aspect-3/2 rounded-3xl">
           {event.image && (
