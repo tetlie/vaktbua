@@ -8,6 +8,7 @@ import { getImageDimensions } from "@sanity/asset-utils";
 
 // Barebones lazy-loaded image component
 const ImageComponent = ({ value }: any) => {
+  if (!value?.asset) return null;
   const { width, height } = getImageDimensions(value);
   return (
     <figure>

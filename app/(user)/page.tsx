@@ -56,11 +56,11 @@ export default async function Home() {
 
   return (
     <div>
-      <PageTitle title={globals.title} />
+      <PageTitle title={globals?.title || "Vaktbua"} />
       <section className="">
         <div className="flex flex-col items-center justify-center w-full">
           <p className="tracking-tight font-normal leading-[0.96em] text-center text-black text-3xl md:text-4xl lg:text-5xl">
-            {globals.description}
+            {globals?.description}
           </p>
         </div>
       </section>
@@ -91,7 +91,7 @@ export default async function Home() {
       </section>
       <section className="mt-5 lg:mt-10">
         <div className="w-full">
-          <OpeningHours openingHours={globals.openingHours} />
+          {globals?.openingHours && <OpeningHours openingHours={globals.openingHours} />}
         </div>
       </section>
     </div>

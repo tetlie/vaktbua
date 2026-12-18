@@ -4,13 +4,14 @@ import { PATH_EVENTS } from "@/lib/constants/paths";
 import Link from "next/link";
 
 type Props = {
-  globals: Globals;
+  globals: Globals | null;
 };
 
 const Header = ({ globals }: Props) => {
-  const { openingHours, ticketUrl } = globals;
+  const openingHours = globals?.openingHours;
+  const ticketUrl = globals?.ticketUrl;
 
-  const openingHoursGreeting = () => {
+  const openingHoursGreeting = (openingHours: OpeningHours) => {
     const today = new Date();
     const day = today.getDay();
 
@@ -44,7 +45,7 @@ const Header = ({ globals }: Props) => {
         </div>
         <div className="px-5 grow">
           <p className="font-serif text-xl font-normal leading-[0.96em] tracking-tighter text-center md:text-3xl lg:text-4xl">
-            {openingHoursGreeting()}
+            {openingHours && openingHoursGreeting(openingHours)}
           </p>
         </div>
         <nav className="w-1/4">
@@ -54,11 +55,13 @@ const Header = ({ globals }: Props) => {
                   Events
               </ClientSideRoute>
             </li>
-            <li className="hover:underline">
-              <Link href={ticketUrl} target="_blank">
-                Billetter
-              </Link>
-            </li>
+            {ticketUrl && (
+              <li className="hover:underline">
+                <Link href={ticketUrl} target="_blank">
+                  Billetter
+                </Link>
+              </li>
+            )}
           </ul>
         </nav>
       </div>

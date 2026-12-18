@@ -18,15 +18,15 @@ const query = groq`{
 export async function generateMetadata(): Promise<Metadata> {
   const data = await client.fetch(query);
   const { globals } = data;
-  const imageUrl: string = globals.image ? urlFor(globals.image).url() : "";
-  const title: string = globals.title || "Vaktbua";
+  const imageUrl: string = globals?.image?.asset ? urlFor(globals.image).url() : "";
+  const title: string = globals?.title || "Vaktbua";
 
   return {
     metadataBase: new URL(BASE_URL),
     title: { default: title, template: `%s // ${title}` },
-    description: globals.description,
+    description: globals?.description,
     openGraph: {
-      images: [imageUrl],
+      images: imageUrl ? [imageUrl] : [],
     },
     verification: {
       google: "verification-id",

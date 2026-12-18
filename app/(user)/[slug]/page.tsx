@@ -2,6 +2,7 @@ import { groq } from "next-sanity";
 
 import React from "react";
 import { client } from "@/sanity/lib/client";
+import { notFound } from "next/navigation";
 import Image from "next/image";
 import urlFor from "@/lib/urlFor";
 import { PortableText } from "@portabletext/react";
@@ -24,12 +25,13 @@ const query = groq`*[_type == "page" && slug.current == $slug][0]
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const page: Page = await client.fetch(query, { slug });
-  const imageUrl: string = page.image ? urlFor(page.image).url() : "";
+  if (!page) notFound();
+  const imageUrl: string = page.image?.asset ? urlFor(page.image).url() : "";
   return {
     title: page.title,
     description: page.description,
     openGraph: {
-      images: [imageUrl],
+      images: imageUrl ? [imageUrl] : [],
     },
     alternates: {
       canonical: `/${page.slug.current}`,
@@ -40,7 +42,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export const revalidate = 60;
 
 export async function generateStaticParams() {
-  const query = groq`*[_type=="page"]{
+  const query = groq`*[_type=="page" && defined(slug.current)]{
     slug
   }`;
   const pages: Page[] = await client.fetch(query);
@@ -53,6 +55,7 @@ export async function generateStaticParams() {
 const Page = async ({ params }: Props) => {
   const { slug } = await params;
   const page: Page = await client.fetch(query, { slug });
+  if (!page) notFound();
   return (
     <article>
       <PageTitle title={page.title} />
@@ -64,19 +67,19 @@ const Page = async ({ params }: Props) => {
         </div>
       </section>
       <section>
-        <div className="relative w-full mx-auto mt-5 overflow-hidden transition-transform duration-200 ease-out lg:mt-10 aspect-2/3 md:aspect-3/2 rounded-3xl">
-          {page.image && (
+        {page.image?.asset && (
+          <div className="relative w-full mx-auto mt-5 overflow-hidden transition-transform duration-200 ease-out lg:mt-10 aspect-2/3 md:aspect-3/2 rounded-3xl">
             <Image
               className="object-cover object-left lg:object-center"
               src={urlFor(page.image).url()}
               alt={page.title}
               fill
             />
-          )}
-        </div>
+          </div>
+        )}
       </section>
       <section className="pt-5">
-        <PortableText value={page.body} components={RichTextComponents} />
+        <PortableText value={page.body ?? []} components={RichTextComponents} />
       </section>
     </article>
   );

@@ -33,7 +33,7 @@ const OpeningHours = ({ openingHours }: Props) => {
               className="flex justify-between py-1 border-b border-b-gray"
             >
               <span>{title}</span>
-              <span>{hours}</span>
+              <span>{hours?.trim() || "Stengt"}</span>
             </li>
           );
         })}
