@@ -3,7 +3,7 @@ import PageTitle from "../components/PageTitle";
 
 export default function NotFound() {
   return (
-    <div className="text-center">
+    <div className="md:text-center">
       <PageTitle title="404" />
       <p className="type-body my-5">Vi fant ikke siden du lette etter.</p>
       <Link className="type-label underline" href="/events">

@@ -2,7 +2,7 @@ const Logo = () => {
   return (
     <svg
       aria-hidden="true"
-      className="h-full z-50 w-[20vw] md:w-[15vw] lg:w-[10vw] fill-gray motion-safe:animate-spin-slow"
+      className="w-5/6 fill-gray motion-safe:animate-spin-slow"
       id="Layer_1"
       data-name="Layer 1"
       xmlns="http://www.w3.org/2000/svg"

@@ -32,29 +32,19 @@ const ImageComponent = ({ value }: { value: ContentImage }) => {
 
 export const RichTextComponents: PortableTextComponents<BlockContent[number]> = {
   types: {
-    image: ({ value }) => (
-      <div className="mt-5">
-        <ImageComponent value={value} />
-      </div>
-    ),
+    image: ({ value }) => <ImageComponent value={value} />,
   },
   list: {
-    bullet: ({ children }) => (
-      <ul className="type-body mt-5 ml-5 list-disc lg:mt-10">{children}</ul>
-    ),
-    number: ({ children }) => (
-      <ol className="type-body mt-5 ml-5 list-decimal lg:mt-10">{children}</ol>
-    ),
+    bullet: ({ children }) => <ul className="ml-5 list-disc">{children}</ul>,
+    number: ({ children }) => <ol className="ml-5 list-decimal">{children}</ol>,
   },
   block: {
-    normal: ({ children }) => <p className="type-body mt-5 lg:mt-10">{children}</p>,
-    h2: ({ children }) => <h2 className="type-lead mt-5">{children}</h2>,
-    h3: ({ children }) => <h3 className="type-subheading mt-5">{children}</h3>,
-    h4: ({ children }) => <h4 className="type-minor-heading mt-5">{children}</h4>,
+    normal: ({ children }) => <p>{children}</p>,
+    h2: ({ children }) => <h2 className="type-lead">{children}</h2>,
+    h3: ({ children }) => <h3 className="type-subheading">{children}</h3>,
+    h4: ({ children }) => <h4 className="type-minor-heading">{children}</h4>,
     blockquote: ({ children }) => (
-      <blockquote className="type-body py-5 pl-5 mt-5 border-l-2 border-l-black lg:mt-10">
-        {children}
-      </blockquote>
+      <blockquote className="py-2 pl-5 border-l-2 border-l-black">{children}</blockquote>
     ),
   },
   marks: {

@@ -53,20 +53,25 @@ const Event = async ({ params }: Props) => {
       <JsonLd data={eventData(BASE_URL, event, venue, images)} />
       <PageTitle title={event.title} />
       <section>
-        <div className="mt-5 lg:mt-10">
-          <p className="type-lead text-center">{event.description}</p>
-        </div>
+        {event.description && <p className="type-intro">{event.description}</p>}
         {event.ticketUrl && (
-          <div className="mt-5 lg:mt-10">
-            <Link href={event.ticketUrl} target="_blank">
-              <span className="type-section block text-center hover:underline">Billetter</span>
+          <div className="mt-section md:text-center">
+            <Link
+              href={event.ticketUrl}
+              target="_blank"
+              className="type-section inline-block underline decoration-[0.05em] underline-offset-[0.12em] hover:decoration-[0.09em]"
+            >
+              Billetter
             </Link>
           </div>
         )}
       </section>
-      <section className="mt-5 lg:mt-10">
-        <div className="type-meta flex flex-wrap gap-2 justify-between md:flex-nowrap md:gap-0">
-          <div className="flex space-x-2">
+      <section className="mt-section">
+        <div className="type-meta flex flex-col gap-1 md:flex-row md:justify-between md:gap-0">
+          <time className="md:order-last" dateTime={event.dateTimeStart}>
+            {formatEventTime(event.dateTimeStart)}
+          </time>
+          <div className="flex flex-wrap gap-x-2 empty:hidden">
             {event.categories?.filter(Boolean).map((category, i, arr) => (
               <span key={category._id}>
                 <span>{category.title}</span>
@@ -78,13 +83,11 @@ const Event = async ({ params }: Props) => {
               </span>
             ))}
           </div>
-
-          <p>{formatEventTime(event.dateTimeStart)}</p>
         </div>
         {event.image?.asset && (
-          <div className="relative w-full mx-auto mt-5 overflow-hidden transition-transform duration-200 ease-out lg:mt-10 aspect-2/3 md:aspect-3/2 rounded-3xl">
+          <div className="relative w-full mx-auto mt-section overflow-hidden transition-transform duration-200 ease-out aspect-2/3 md:aspect-3/2 rounded-3xl">
             <Image
-              className="object-cover object-left lg:object-center"
+              className="object-cover object-center"
               sizes={contentImageSizes}
               src={urlFor(event.image).url()}
               alt={imageAlt(event.image, event.title)}
@@ -93,7 +96,7 @@ const Event = async ({ params }: Props) => {
           </div>
         )}
       </section>
-      <section className="pt-5">
+      <section className="article-body type-body mt-section empty:hidden">
         <PortableText value={event.body ?? []} components={RichTextComponents} />
       </section>
     </article>

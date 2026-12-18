@@ -26,15 +26,17 @@ export function todayInOslo(now = new Date()) {
 
 const dateOptions = { day: "numeric", month: "long", year: "numeric", timeZone } as const;
 const date = new Intl.DateTimeFormat("nb-NO", dateOptions);
+const shortDate = new Intl.DateTimeFormat("nb-NO", { ...dateOptions, month: "short" });
 const dateTime = new Intl.DateTimeFormat("nb-NO", {
   ...dateOptions,
   hour: "2-digit",
   minute: "2-digit",
 });
 
-export default function dateFormatter(value: string | Date) {
+export default function dateFormatter(value: string | Date, month: "short" | "long" = "long") {
   const parsed = new Date(value);
-  return Number.isNaN(parsed.getTime()) ? "" : date.format(parsed);
+  const formatter = month === "short" ? shortDate : date;
+  return Number.isNaN(parsed.getTime()) ? "" : formatter.format(parsed);
 }
 
 export function formatEventTime(value: string) {

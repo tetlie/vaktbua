@@ -7,6 +7,9 @@ module.exports = {
       serif: ["Times New Roman", "Times", "serif"],
     },
     extend: {
+      spacing: {
+        section: "clamp(1.25rem, 4vw - 0.75rem, 2.5rem)",
+      },
       aspectRatio: {
         "3/2": "3 / 2",
         "2/3": "2 / 3",

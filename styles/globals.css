@@ -14,7 +14,8 @@ html {
 @layer components {
   /* Shared sizes across the serif display type and sans-serif copy. */
   .type-title {
-    @apply text-[clamp(2rem,14vw,4.5rem)] md:text-8xl lg:text-9xl;
+    /* Keep the mobile scale, then grow smoothly to 128px on wide screens. */
+    font-size: max(clamp(2rem, 14vw, 4.5rem), min(10vw, 8rem));
   }
 
   .type-statement {
@@ -22,19 +23,16 @@ html {
   }
 
   .type-section,
-  .type-lead {
-    @apply text-3xl;
+  .type-lead,
+  .type-contact {
+    font-size: clamp(1.875rem, 1rem + 2.5vw, 3rem);
   }
 
   /* Let the email fit on one line on narrow screens. */
-  .type-contact {
-    font-size: min(7.5vw, 1.875rem);
-  }
-
-  .type-section,
-  .type-lead,
-  .type-contact {
-    @apply md:text-4xl lg:text-5xl;
+  @media (max-width: 25rem) {
+    .type-contact {
+      font-size: 7.5vw;
+    }
   }
 
   .type-subheading {
@@ -67,10 +65,25 @@ html {
   .type-title,
   .type-statement,
   .type-section,
-  .type-lead,
   .type-contact,
   .type-greeting {
     line-height: 0.96;
+  }
+
+  .type-intro {
+    font-size: clamp(1.25rem, 5.5vw, 1.5rem);
+    line-height: 1.15;
+    text-wrap: pretty;
+  }
+
+  @screen md {
+    .type-intro {
+      @apply type-lead text-center;
+    }
+  }
+
+  .type-lead {
+    line-height: 1;
   }
 
   .type-title,
@@ -102,6 +115,21 @@ html {
   .type-label,
   .type-meta {
     @apply leading-snug;
+  }
+
+  /* Keep text in a reading column while allowing inline photos to span the page. */
+  .article-body {
+    @apply grid gap-y-4 lg:gap-y-6;
+    grid-template-columns: 1fr min(60ch, 100%) 1fr;
+    overflow-wrap: anywhere;
+  }
+
+  .article-body > * {
+    grid-column: 2;
+  }
+
+  .article-body > figure {
+    grid-column: 1 / -1;
   }
 
   .type-nav {

@@ -41,14 +41,10 @@ const Page = async ({ params }: Props) => {
   return (
     <article>
       <PageTitle title={page.title} />
-      <section>
-        <div className="mt-5 lg:mt-10">
-          <p className="type-lead text-center">{page.description}</p>
-        </div>
-      </section>
+      {page.description && <p className="type-intro">{page.description}</p>}
       <section>
         {page.image?.asset && (
-          <div className="relative w-full mx-auto mt-5 overflow-hidden transition-transform duration-200 ease-out lg:mt-10 aspect-2/3 md:aspect-3/2 rounded-3xl">
+          <div className="relative w-full mx-auto mt-section overflow-hidden transition-transform duration-200 ease-out aspect-2/3 md:aspect-3/2 rounded-3xl">
             <Image
               className="object-cover object-left lg:object-center"
               sizes={contentImageSizes}
@@ -59,7 +55,7 @@ const Page = async ({ params }: Props) => {
           </div>
         )}
       </section>
-      <section className="pt-5">
+      <section className="article-body type-body mt-section empty:hidden">
         <PortableText value={page.body ?? []} components={RichTextComponents} />
       </section>
     </article>

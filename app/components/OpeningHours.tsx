@@ -21,9 +21,9 @@ const OpeningHours = ({ openingHours }: Props) => {
   ];
 
   return (
-    <div className="w-full p-5 text-center bg-black lg:p-10 text-gray">
-      <h2 className="type-section text-center">Åpningstider</h2>
-      <ul className="type-label mt-5 lg:mt-10">
+    <div className="w-full p-5 md:text-center bg-black lg:p-10 text-gray">
+      <h2 className="type-section">Åpningstider</h2>
+      <ul className="type-label mt-section">
         {openingHoursArr.map(({ title, hours }: Day, index) => {
           return (
             <li

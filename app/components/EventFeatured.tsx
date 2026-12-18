@@ -1,6 +1,6 @@
 import type { EventSummary } from "@/sanity/lib/documents";
 import Link from "next/link";
-import dateFormatter from "@/lib/dateFormatter";
+import EventMeta from "./EventMeta";
 import { PATH_EVENTS } from "@/lib/constants/paths";
 
 type Props = {
@@ -9,24 +9,13 @@ type Props = {
 
 const EventFeatured = ({ event }: Props) => {
   return (
-    <Link href={`/${PATH_EVENTS}/${event.slug.current}`}>
-      <div className="h-full p-5 transition-all ease-in-out bg-black lg:p-10 grow text-gray group">
-        <h2 className="type-label text-center">Neste arrangement</h2>
-        <div className="mt-5 lg:mt-10">
-          <h3 className="type-section text-center group-hover:underline">{event.title}</h3>
-          <div className="flex items-center justify-center w-full mt-5 lg:mt-10">
-            {event.categories?.filter(Boolean).map((category) => (
-              <span
-                key={`${event._id}-featured-${category._id}`}
-                className="type-tag px-2 py-1 border border-gray tag rounded-3xl"
-              >
-                {category.title}
-              </span>
-            ))}
-          </div>
-        </div>
-        <p className="type-meta mt-5 text-center lg:mt-10">{dateFormatter(event.dateTimeStart)}</p>
-      </div>
+    <Link
+      href={`/${PATH_EVENTS}/${event.slug.current}`}
+      className="group flex flex-col gap-3 md:gap-4 bg-black p-5 md:text-center text-gray lg:gap-6 lg:p-10"
+    >
+      <h2 className="type-meta md:type-label">Neste arrangement</h2>
+      <h3 className="type-section [overflow-wrap:anywhere] group-hover:underline">{event.title}</h3>
+      <EventMeta event={event} featured />
     </Link>
   );
 };
