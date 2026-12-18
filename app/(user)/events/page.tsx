@@ -15,7 +15,7 @@ export default async function Events() {
   return (
     <div>
       <PageTitle title={"Arrangement"} />
-      <section className="items-center w-full h-full mt-5 space-y-5 lg:mt-10 ">
+      <section className="mt-section space-y-section">
         <div className="w-full">{nextEvent && <EventFeatured event={nextEvent} />}</div>
         <div className="w-full">
           {upcomingEvents.length > 0 && <EventList heading="Kommende" events={upcomingEvents} />}

@@ -10,3 +10,133 @@ html {
 * {
   box-sizing: border-box;
 }
+
+@layer components {
+  /* Shared sizes across the serif display type and sans-serif copy. */
+  .type-title {
+    /* Keep the mobile scale, then grow smoothly to 128px on wide screens. */
+    font-size: max(clamp(2rem, 14vw, 4.5rem), min(10vw, 8rem));
+  }
+
+  .type-statement {
+    @apply text-[min(16vw,3.75rem)] md:text-7xl lg:text-8xl;
+  }
+
+  .type-section,
+  .type-lead,
+  .type-contact {
+    font-size: clamp(1.875rem, 1rem + 2.5vw, 3rem);
+  }
+
+  /* Let the email fit on one line on narrow screens. */
+  @media (max-width: 25rem) {
+    .type-contact {
+      font-size: 7.5vw;
+    }
+  }
+
+  .type-subheading {
+    @apply text-2xl;
+  }
+
+  .type-greeting {
+    @apply text-xl;
+  }
+
+  .type-subheading,
+  .type-greeting {
+    @apply md:text-3xl lg:text-4xl;
+  }
+
+  .type-minor-heading {
+    @apply text-xl md:text-2xl lg:text-3xl;
+  }
+
+  .type-title,
+  .type-section {
+    @apply font-serif font-bold tracking-tighter;
+  }
+
+  .type-contact,
+  .type-greeting {
+    @apply font-serif font-normal tracking-tighter;
+  }
+
+  .type-title,
+  .type-statement,
+  .type-section,
+  .type-contact,
+  .type-greeting {
+    line-height: 0.96;
+  }
+
+  .type-intro {
+    font-size: clamp(1.25rem, 5.5vw, 1.5rem);
+    line-height: 1.15;
+    text-wrap: pretty;
+  }
+
+  @screen md {
+    .type-intro {
+      @apply type-lead text-center;
+    }
+  }
+
+  .type-lead {
+    line-height: 1;
+  }
+
+  .type-title,
+  .type-section,
+  .type-lead,
+  .type-greeting {
+    text-wrap: balance;
+  }
+
+  .type-subheading,
+  .type-minor-heading {
+    line-height: 1.05;
+  }
+
+  .type-body {
+    @apply text-lg md:text-xl lg:text-2xl;
+  }
+
+  .type-label,
+  .type-nav {
+    @apply text-lg lg:text-xl;
+  }
+
+  .type-meta {
+    @apply text-base md:text-lg lg:text-xl;
+  }
+
+  .type-body,
+  .type-label,
+  .type-meta {
+    @apply leading-snug;
+  }
+
+  /* Keep text in a reading column while allowing inline photos to span the page. */
+  .article-body {
+    @apply grid gap-y-4 lg:gap-y-6;
+    grid-template-columns: 1fr min(60ch, 100%) 1fr;
+    overflow-wrap: anywhere;
+  }
+
+  .article-body > * {
+    grid-column: 2;
+  }
+
+  .article-body > figure {
+    grid-column: 1 / -1;
+  }
+
+  .type-nav {
+    @apply leading-none;
+  }
+
+  .type-tag {
+    @apply text-sm;
+  }
+}

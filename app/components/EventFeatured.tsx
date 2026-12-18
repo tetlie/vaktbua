@@ -1,6 +1,6 @@
 import type { EventSummary } from "@/sanity/lib/documents";
 import Link from "next/link";
-import dateFormatter from "@/lib/dateFormatter";
+import EventMeta from "./EventMeta";
 import { PATH_EVENTS } from "@/lib/constants/paths";
 
 type Props = {
@@ -9,26 +9,13 @@ type Props = {
 
 const EventFeatured = ({ event }: Props) => {
   return (
-    <Link href={`/${PATH_EVENTS}/${event.slug.current}`}>
-      <div className="h-full p-5 transition-all ease-in-out bg-black lg:p-10 grow text-gray group">
-        <h2 className="text-lg text-center lg:text-xl">Neste arrangement</h2>
-        <div className="mt-5 lg:mt-10">
-          <h3 className="font-serif text-3xl md:text-4xl lg:text-5xl leading-[0.96em] group-hover:underline font-bold tracking-tighter text-center">
-            {event.title}
-          </h3>
-          <div className="flex items-center justify-center w-full mt-5 lg:mt-10">
-            {event.categories?.filter(Boolean).map((category) => (
-              <span
-                key={`${event._id}-featured-${category._id}`}
-                className="px-2 py-1 text-sm border border-gray tag rounded-3xl"
-              >
-                {category.title}
-              </span>
-            ))}
-          </div>
-        </div>
-        <p className="mt-5 text-xl text-center lg:mt-10">{dateFormatter(event.dateTimeStart)}</p>
-      </div>
+    <Link
+      href={`/${PATH_EVENTS}/${event.slug.current}`}
+      className="group flex flex-col gap-3 md:gap-4 bg-black p-5 md:text-center text-gray lg:gap-6 lg:p-10"
+    >
+      <h2 className="type-meta md:type-label">Neste arrangement</h2>
+      <h3 className="type-section [overflow-wrap:anywhere] group-hover:underline">{event.title}</h3>
+      <EventMeta event={event} featured />
     </Link>
   );
 };

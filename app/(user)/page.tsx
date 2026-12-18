@@ -29,14 +29,8 @@ export default async function Home() {
   return (
     <div>
       <PageTitle title={globals?.title || "Vaktbua"} />
-      <section className="">
-        <div className="flex flex-col items-center justify-center w-full">
-          <p className="tracking-tight font-normal leading-[0.96em] text-center text-black text-3xl md:text-4xl lg:text-5xl">
-            {globals?.description}
-          </p>
-        </div>
-      </section>
-      <section className="items-center w-full h-full mt-5 space-y-5 lg:mt-10 ">
+      {globals?.description && <p className="type-intro">{globals.description}</p>}
+      <section className="mt-section space-y-section">
         {nextEvent && (
           <div className="w-full">
             <EventFeatured event={nextEvent} />
@@ -54,14 +48,12 @@ export default async function Home() {
           </div>
         )}
       </section>
-      <section className="flex items-center justify-center w-full mt-5 space-x-10 lg:mt-10">
-        <div className="leading-[0.96em] text-6xl tracking-tight text-center md:text-7xl lg:text-8xl">
-          <p>Dele</p>
-          <p>Samarbeide</p>
-          <p>Delta</p>
-        </div>
+      <section className="type-statement mt-section md:text-center">
+        <p>Dele</p>
+        <p>Samarbeide</p>
+        <p>Delta</p>
       </section>
-      <section className="mt-5 lg:mt-10">
+      <section className="mt-section">
         <div className="w-full">
           {globals?.openingHours && <OpeningHours openingHours={globals.openingHours} />}
         </div>

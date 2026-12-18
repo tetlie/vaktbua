@@ -17,35 +17,31 @@ const Header = ({ globals }: Props) => {
   const greeting = !hours || hours.toLowerCase() === "stengt" ? "stengt" : `åpne ${hours}`;
 
   return (
-    <header>
-      <div className="flex items-start justify-between w-full">
-        <div className="w-1/4">
-          <Link href="/">
-            <p className="hover:underline text-lg text-left font-normal leading-[0.96em] tracking-tight  lg:text-xl">
-              Hjem
-            </p>
-          </Link>
-        </div>
-        <div className="px-5 grow">
-          <p className="font-serif text-xl font-normal leading-[0.96em] tracking-tighter text-center md:text-3xl lg:text-4xl">
-            {openingHours && `I dag (${dayTitle}) er vi ${greeting}`}
-          </p>
-        </div>
-        <nav className="w-1/4">
-          <ul className="lg:flex lg:justify-end lg:space-x-4 space-y-2 lg:space-y-0 text-lg font-normal text-right leading-[0.96em] tracking-tight lg:text-xl">
-            <li className="hover:underline">
-              <Link href={`/${PATH_EVENTS}`}>Events</Link>
+    <header className="md:grid md:grid-cols-[1fr_2fr_1fr] md:items-start">
+      <nav className="type-nav -mt-2 flex items-center justify-between md:mt-0 md:contents [&_a]:block [&_a]:py-2 md:[&_a]:py-0">
+        <Link href="/" className="justify-self-start hover:underline">
+          Hjem
+        </Link>
+        <ul className="flex gap-5 md:col-start-3 md:row-start-1 md:flex-col md:items-end md:gap-2 lg:flex-row lg:justify-end lg:gap-4">
+          <li>
+            <Link href={`/${PATH_EVENTS}`} className="hover:underline">
+              Events
+            </Link>
+          </li>
+          {ticketUrl && (
+            <li>
+              <Link href={ticketUrl} target="_blank" className="hover:underline">
+                Billetter
+              </Link>
             </li>
-            {ticketUrl && (
-              <li className="hover:underline">
-                <Link href={ticketUrl} target="_blank">
-                  Billetter
-                </Link>
-              </li>
-            )}
-          </ul>
-        </nav>
-      </div>
+          )}
+        </ul>
+      </nav>
+      {openingHours && (
+        <p className="type-meta border-t border-black pt-2 md:type-greeting md:col-start-2 md:row-start-1 md:border-0 md:px-5 md:pt-0 md:text-center">
+          I dag ({dayTitle}) er vi {greeting}
+        </p>
+      )}
     </header>
   );
 };

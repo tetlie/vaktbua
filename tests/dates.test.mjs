@@ -36,6 +36,7 @@ test("Oslo midnights survive both clock changes", () => {
 
 test("event dates and times use Oslo regardless of the server zone", () => {
   assert.equal(dateFormatter("2026-06-05T22:30Z"), "6. juni 2026");
+  assert.equal(dateFormatter("2026-12-17T23:00Z", "short"), "18. des. 2026");
   assert.match(formatEventTime("2026-12-18T19:00Z"), /20:00/);
   assert.match(formatEventTime("2026-06-05T22:30Z"), /00:30/);
 });
