@@ -1,8 +1,4 @@
-import urlFor from "@/lib/urlFor";
-import { urlForImage } from "@/sanity/lib/image";
-import Image from "next/image";
-import React from "react";
-import ClientSideRoute from "./ClientSideRoute";
+import Link from "next/link";
 import dateFormatter from "@/lib/dateFormatter";
 import { PATH_EVENTS } from "@/lib/constants/paths";
 
@@ -12,7 +8,7 @@ type Props = {
 
 const EventFeatured = ({ event }: Props) => {
   return (
-    <ClientSideRoute route={`/${PATH_EVENTS}/${event.slug.current}`}>
+    <Link href={`/${PATH_EVENTS}/${event.slug.current}`}>
       <div className="h-full p-5 transition-all ease-in-out bg-black lg:p-10 grow text-gray group">
         <h2 className="text-lg text-center lg:text-xl">Neste arrangement</h2>
         <div className="mt-5 lg:mt-10">
@@ -33,7 +29,7 @@ const EventFeatured = ({ event }: Props) => {
         </div>
         <p className="mt-5 text-xl text-center lg:mt-10">{dateFormatter(event.dateTimeStart)}</p>
       </div>
-    </ClientSideRoute>
+    </Link>
   );
 };
 

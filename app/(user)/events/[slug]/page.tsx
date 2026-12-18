@@ -1,5 +1,4 @@
 import { groq } from "next-sanity";
-import React from "react";
 import { client } from "@/sanity/lib/client";
 import Image from "next/image";
 import urlFor from "@/lib/urlFor";
@@ -51,7 +50,7 @@ export async function generateStaticParams() {
   }));
 }
 
-function dateFormatter(date: any) {
+function dateFormatter(date: string) {
   const options: Intl.DateTimeFormatOptions = {
     year: "numeric",
     month: "long",
@@ -74,7 +73,7 @@ const Event = async ({ params }: Props) => {
             {event.description}
           </p>
         </div>
-        {event.ticketUrl && ( 
+        {event.ticketUrl && (
           <div className="mt-5 lg:mt-10">
             <Link href={event.ticketUrl} target="_blank">
               <span className="block font-serif text-3xl font-bold tracking-tighter text-center text-black hover:underline md:text-4xl lg:text-5xl">

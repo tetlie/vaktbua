@@ -51,8 +51,8 @@ export default async function Home() {
     currentWeekEvents.length > 0
       ? currentWeekEvents
       : nextWeekEvents.length > 0
-      ? nextWeekEvents
-      : null;
+        ? nextWeekEvents
+        : null;
 
   return (
     <div>
@@ -74,7 +74,7 @@ export default async function Home() {
           <div className="w-full">
             <EventList
               heading={
-                currentWeekEvents.length > 0 ? "Denne uken på Vaktbua" : "Neste uke på Vaktua"
+                currentWeekEvents.length > 0 ? "Denne uken på Vaktbua" : "Neste uke på Vaktbua"
               }
               events={eventsToList}
               seeAll

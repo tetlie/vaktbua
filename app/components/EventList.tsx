@@ -1,5 +1,4 @@
-import React from "react";
-import ClientSideRoute from "./ClientSideRoute";
+import Link from "next/link";
 import dateFormatter from "@/lib/dateFormatter";
 import { PATH_EVENTS } from "@/lib/constants/paths";
 
@@ -26,7 +25,7 @@ const EventList = ({ heading = "Arrangementer", events, seeAll }: Props) => {
                   isPastEvent && "opacity-60"
                 } py-1 transition-all ease-in-out border-b hover:bg-gray hover:text-black border-b-gray group`}
               >
-                <ClientSideRoute route={`/${PATH_EVENTS}/${event.slug.current}`}>
+                <Link href={`/${PATH_EVENTS}/${event.slug.current}`}>
                   <div className="flex justify-between text-lg lg:text-xl">
                     <h3 className="leading-snug truncate">{event.title}</h3>
                     <div className="flex items-center space-x-4">
@@ -46,17 +45,17 @@ const EventList = ({ heading = "Arrangementer", events, seeAll }: Props) => {
                       </p>
                     </div>
                   </div>
-                </ClientSideRoute>
+                </Link>
               </li>
             );
           })}
       </ul>
       {seeAll && (
-        <ClientSideRoute route={`/${PATH_EVENTS}`}>
+        <Link href={`/${PATH_EVENTS}`}>
           <p className="mt-5 text-lg text-center hover:underline lg:mt-10 lg:text-xl">
             Se alle arrangementer
           </p>
-        </ClientSideRoute>
+        </Link>
       )}
     </div>
   );

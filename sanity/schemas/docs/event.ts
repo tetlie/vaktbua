@@ -88,12 +88,12 @@ export default defineType({
   preview: {
     select: {
       title: "title",
-      category: "categories[0].title",
+
       dateTimeStart: "dateTimeStart",
       media: "image",
     },
     prepare(selection) {
-      const { dateTimeStart, category } = selection;
+      const { dateTimeStart } = selection;
       const date = new Date(dateTimeStart);
       const options: Intl.DateTimeFormatOptions = {
         weekday: "short",

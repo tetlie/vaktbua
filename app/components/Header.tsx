@@ -1,5 +1,3 @@
-import React from "react";
-import ClientSideRoute from "./ClientSideRoute";
 import { PATH_EVENTS } from "@/lib/constants/paths";
 import Link from "next/link";
 
@@ -36,11 +34,11 @@ const Header = ({ globals }: Props) => {
     <header>
       <div className="flex items-start justify-between w-full">
         <div className="w-1/4">
-          <ClientSideRoute route={`/`}>
+          <Link href={`/`}>
             <p className="hover:underline text-lg text-left font-normal leading-[0.96em] tracking-tight  lg:text-xl">
               Hjem
             </p>
-          </ClientSideRoute>
+          </Link>
         </div>
         <div className="px-5 grow">
           <p className="font-serif text-xl font-normal leading-[0.96em] tracking-tighter text-center md:text-3xl lg:text-4xl">
@@ -50,9 +48,7 @@ const Header = ({ globals }: Props) => {
         <nav className="w-1/4">
           <ul className="lg:flex lg:justify-end lg:space-x-4 space-y-2 lg:space-y-0 text-lg font-normal text-right leading-[0.96em] tracking-tight lg:text-xl">
             <li className="hover:underline">
-              <ClientSideRoute route={`/${PATH_EVENTS}`}>
-                  Events
-              </ClientSideRoute>
+              <Link href={`/${PATH_EVENTS}`}>Events</Link>
             </li>
             <li className="hover:underline">
               <Link href={ticketUrl} target="_blank">
