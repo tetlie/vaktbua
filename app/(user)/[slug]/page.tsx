@@ -1,6 +1,6 @@
-import { groq } from "next-sanity";
+import { pageSlugsQuery } from "@/sanity/queries/documents";
 
-import React from "react";
+import { getPage } from "@/sanity/lib/documents";
 import { client } from "@/sanity/lib/client";
 import Image from "next/image";
 import urlFor from "@/lib/urlFor";
@@ -15,21 +15,15 @@ type Props = {
   }>;
 };
 
-const query = groq`*[_type == "page" && slug.current == $slug][0]
-    {
-      ...,
-    }
-  `;
-
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const page: Page = await client.fetch(query, { slug });
-  const imageUrl: string = page.image ? urlFor(page.image).url() : "";
+  const page = await getPage(slug);
+  const imageUrl: string = page.image?.asset ? urlFor(page.image).url() : "";
   return {
     title: page.title,
     description: page.description,
     openGraph: {
-      images: [imageUrl],
+      images: imageUrl ? [imageUrl] : [],
     },
     alternates: {
       canonical: `/${page.slug.current}`,
@@ -40,19 +34,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export const revalidate = 60;
 
 export async function generateStaticParams() {
-  const query = groq`*[_type=="page"]{
-    slug
-  }`;
-  const pages: Page[] = await client.fetch(query);
-  const paths = pages.map((page) => page.slug.current);
-  return paths.map((slug) => ({
-    slug: slug,
-  }));
+  return client.fetch(pageSlugsQuery);
 }
 
 const Page = async ({ params }: Props) => {
   const { slug } = await params;
-  const page: Page = await client.fetch(query, { slug });
+  const page = await getPage(slug);
   return (
     <article>
       <PageTitle title={page.title} />
@@ -65,7 +52,7 @@ const Page = async ({ params }: Props) => {
       </section>
       <section>
         <div className="relative w-full mx-auto mt-5 overflow-hidden transition-transform duration-200 ease-out lg:mt-10 aspect-2/3 md:aspect-3/2 rounded-3xl">
-          {page.image && (
+          {page.image?.asset && (
             <Image
               className="object-cover object-left lg:object-center"
               src={urlFor(page.image).url()}
@@ -76,7 +63,7 @@ const Page = async ({ params }: Props) => {
         </div>
       </section>
       <section className="pt-5">
-        <PortableText value={page.body} components={RichTextComponents} />
+        <PortableText value={page.body ?? []} components={RichTextComponents} />
       </section>
     </article>
   );

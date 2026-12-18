@@ -1,11 +1,11 @@
-import React from "react";
+import type { EventSummary } from "@/sanity/lib/documents";
 import ClientSideRoute from "./ClientSideRoute";
 import dateFormatter from "@/lib/dateFormatter";
 import { PATH_EVENTS } from "@/lib/constants/paths";
 
 type Props = {
   heading?: string;
-  events: Event[];
+  events: EventSummary[];
   seeAll?: boolean;
 };
 
@@ -31,15 +31,14 @@ const EventList = ({ heading = "Arrangementer", events, seeAll }: Props) => {
                     <h3 className="leading-snug truncate">{event.title}</h3>
                     <div className="flex items-center space-x-4">
                       <div className="flex flex-wrap space-x-2">
-                        {event.categories &&
-                          event.categories.map((category) => (
-                            <span
-                              key={`${event._id}-${category._id}`}
-                              className="block px-2 py-0.5 text-sm border border-gray group-hover:border-black tag rounded-3xl"
-                            >
-                              {category.title}
-                            </span>
-                          ))}
+                        {event.categories?.filter(Boolean).map((category) => (
+                          <span
+                            key={`${event._id}-${category._id}`}
+                            className="block px-2 py-0.5 text-sm border border-gray group-hover:border-black tag rounded-3xl"
+                          >
+                            {category.title}
+                          </span>
+                        ))}
                       </div>
                       <p className="leading-snug text-right">
                         {dateFormatter(event.dateTimeStart)}

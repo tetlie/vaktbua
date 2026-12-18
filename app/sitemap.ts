@@ -1,3 +1,4 @@
+import type { Event } from "@/sanity.types";
 import BASE_URL from "@/lib/constants/baseUrl";
 import { PATH_EVENTS } from "@/lib/constants/paths";
 import { client } from "@/sanity/lib/client";
@@ -8,9 +9,9 @@ export default async function sitemap() {
     slug,
     _updatedAt
   }`;
-  const events: Event[] = await client.fetch(eventsQuery);
+  const events: Pick<Event, "slug" | "_updatedAt">[] = await client.fetch(eventsQuery);
   const eventUrls =
-    events.map((event: Event) => {
+    events.map((event) => {
       return {
         url: `${BASE_URL}/${PATH_EVENTS}/${event.slug.current}`,
         lastModified: event._updatedAt,

@@ -1,7 +1,7 @@
-import { MdEvent, MdCategory } from "react-icons/md";
+import type { StructureResolver } from "sanity/structure";
 
 const defaultListingsToBeRemoved = ["globals", "event", "page", "category"];
-export const structure = (S: any, context: any) =>
+export const structure: StructureResolver = (S) =>
   S.list()
     .title("Content")
     .items([
@@ -12,13 +12,13 @@ export const structure = (S: any, context: any) =>
       S.divider(),
       // List out the rest of the document types
       ...S.documentTypeListItems().filter(
-        (listItem: any) => ![...defaultListingsToBeRemoved].includes(listItem.getId())
+        (listItem) => !defaultListingsToBeRemoved.includes(listItem.getId() ?? "")
       ),
       // Add a new list item
       S.listItem()
         .title("Subpages")
         .icon(() => "📄")
-        .schemaType("category")
+        .schemaType("page")
         .child(S.documentTypeList("page")),
       S.divider(),
       S.listItem()

@@ -1,5 +1,5 @@
-import { groq } from "next-sanity";
-import React from "react";
+import { eventSlugsQuery } from "@/sanity/queries/documents";
+import { getEvent } from "@/sanity/lib/documents";
 import { client } from "@/sanity/lib/client";
 import Image from "next/image";
 import urlFor from "@/lib/urlFor";
@@ -15,22 +15,15 @@ type Props = {
   }>;
 };
 
-const query = groq`*[_type == "event" && slug.current == $slug][0]
-    {
-      ...,
-      categories[]->
-    }
-  `;
-
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const event: Event = await client.fetch(query, { slug });
-  const imageUrl: string = event.image ? urlFor(event.image).url() : "";
+  const event = await getEvent(slug);
+  const imageUrl: string = event.image?.asset ? urlFor(event.image).url() : "";
   return {
     title: event.title,
     description: event.description,
     openGraph: {
-      images: [imageUrl],
+      images: imageUrl ? [imageUrl] : [],
     },
     alternates: {
       canonical: `/events/${event.slug.current}`,
@@ -41,17 +34,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export const revalidate = 60;
 
 export async function generateStaticParams() {
-  const query = groq`*[_type=="event"]{
-    slug
-  }`;
-  const events: Event[] = await client.fetch(query);
-  const paths = events.map((event) => event.slug.current);
-  return paths.map((slug) => ({
-    slug: slug,
-  }));
+  return client.fetch(eventSlugsQuery);
 }
 
-function dateFormatter(date: any) {
+function dateFormatter(date: string) {
   const options: Intl.DateTimeFormatOptions = {
     year: "numeric",
     month: "long",
@@ -64,7 +50,7 @@ function dateFormatter(date: any) {
 
 const Event = async ({ params }: Props) => {
   const { slug } = await params;
-  const event: Event = await client.fetch(query, { slug });
+  const event = await getEvent(slug);
   return (
     <article>
       <PageTitle title={event.title} />
@@ -74,7 +60,7 @@ const Event = async ({ params }: Props) => {
             {event.description}
           </p>
         </div>
-        {event.ticketUrl && ( 
+        {event.ticketUrl && (
           <div className="mt-5 lg:mt-10">
             <Link href={event.ticketUrl} target="_blank">
               <span className="block font-serif text-3xl font-bold tracking-tighter text-center text-black hover:underline md:text-4xl lg:text-5xl">
@@ -87,7 +73,7 @@ const Event = async ({ params }: Props) => {
       <section className="mt-5 lg:mt-10">
         <div className="flex justify-between text-lg lg:text-xl">
           <div className="flex space-x-2">
-            {event.categories.map((category, i, arr) => (
+            {event.categories?.filter(Boolean).map((category, i, arr) => (
               <span key={category._id}>
                 <span>{category.title}</span>
                 {i < arr.length - 1 && (
@@ -102,7 +88,7 @@ const Event = async ({ params }: Props) => {
           <p className="leading-0">{dateFormatter(event.dateTimeStart)}</p>
         </div>
         <div className="relative w-full mx-auto mt-5 overflow-hidden transition-transform duration-200 ease-out lg:mt-10 aspect-2/3 md:aspect-3/2 rounded-3xl">
-          {event.image && (
+          {event.image?.asset && (
             <Image
               className="object-cover object-left lg:object-center"
               src={urlFor(event.image).url()}
@@ -113,7 +99,7 @@ const Event = async ({ params }: Props) => {
         </div>
       </section>
       <section className="pt-5">
-        <PortableText value={event.body} components={RichTextComponents} />
+        <PortableText value={event.body ?? []} components={RichTextComponents} />
       </section>
     </article>
   );

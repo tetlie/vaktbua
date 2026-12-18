@@ -1,12 +1,12 @@
-import React from "react";
+import type { Globals } from "@/sanity.types";
 
 interface Props {
-  openingHours: OpeningHours;
+  openingHours: NonNullable<Globals["openingHours"]>;
 }
 
 interface Day {
   title: string;
-  hours: string;
+  hours?: string;
 }
 
 const OpeningHours = ({ openingHours }: Props) => {
