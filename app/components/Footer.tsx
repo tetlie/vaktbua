@@ -1,10 +1,10 @@
-import React from "react";
 import Link from "next/link";
 
 type Props = {
   globals: Globals | null;
 };
 
+const year = new Intl.DateTimeFormat("nb-NO", { year: "numeric", timeZone: "Europe/Oslo" });
 
 const Footer = ({ globals }: Props) => {
   const email = globals?.contact?.email?.trim();
@@ -20,7 +20,7 @@ const Footer = ({ globals }: Props) => {
         )}
       </div>
       <div>
-        <p className="mt-5 text-lg lg:mt-10 lg:text-xl">© Vaktbua 2023</p>
+        <p className="mt-5 text-lg lg:mt-10 lg:text-xl">© Vaktbua {year.format(new Date())}</p>
       </div>
     </footer>
   );

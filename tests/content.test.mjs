@@ -7,7 +7,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 process.env.NEXT_PUBLIC_SANITY_PROJECT_ID = "fixtures";
 process.env.NEXT_PUBLIC_SANITY_DATASET = "test";
 
-const load = createJiti(import.meta.url, { jsx: true, alias: { "@": process.cwd() } });
+const load = createJiti(import.meta.url, { jsx: { runtime: "automatic" }, fsCache: false, alias: { "@": process.cwd() } });
 const { client } = load("../sanity/lib/client.ts");
 const render = (name, props) =>
   renderToStaticMarkup(createElement(load(`../app/components/${name}.tsx`).default, props));
@@ -61,3 +61,10 @@ for (const route of ["[slug]", "events/[slug]"]) {
     assert.doesNotMatch(html, /<img/);
   });
 }
+
+test("copyright follows the Oslo year even when the server uses UTC", (t) => {
+  t.mock.timers.enable({ apis: ["Date"], now: Date.parse("2026-12-31T22:59:59Z") });
+  assert.match(render("Footer", { globals: null }), /© Vaktbua 2026/);
+  t.mock.timers.tick(1000);
+  assert.match(render("Footer", { globals: null }), /© Vaktbua 2027/);
+});
