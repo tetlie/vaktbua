@@ -1,8 +1,9 @@
 import { groq } from "next-sanity";
-import React from "react";
+import { upcomingSlugsQuery } from "@/sanity/queries/events";
 import { client } from "@/sanity/lib/client";
 import Image from "next/image";
 import urlFor from "@/lib/urlFor";
+import { contentImageSizes } from "@/lib/contentImageSizes";
 import { PortableText } from "@portabletext/react";
 import { RichTextComponents } from "@/app/components/RichTextComponents";
 import { Metadata } from "next";
@@ -41,14 +42,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export const revalidate = 60;
 
 export async function generateStaticParams() {
-  const query = groq`*[_type=="event"]{
-    slug
-  }`;
-  const events: Event[] = await client.fetch(query);
-  const paths = events.map((event) => event.slug.current);
-  return paths.map((slug) => ({
-    slug: slug,
-  }));
+  return client.fetch(upcomingSlugsQuery);
 }
 
 function dateFormatter(date: any) {
@@ -105,6 +99,7 @@ const Event = async ({ params }: Props) => {
           {event.image && (
             <Image
               className="object-cover object-left lg:object-center"
+              sizes={contentImageSizes}
               src={urlFor(event.image).url()}
               alt={event.title}
               fill

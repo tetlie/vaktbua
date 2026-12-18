@@ -4,6 +4,7 @@ import React from "react";
 import { client } from "@/sanity/lib/client";
 import Image from "next/image";
 import urlFor from "@/lib/urlFor";
+import { contentImageSizes } from "@/lib/contentImageSizes";
 import { PortableText } from "@portabletext/react";
 import { RichTextComponents } from "@/app/components/RichTextComponents";
 import { Metadata } from "next";
@@ -68,6 +69,7 @@ const Page = async ({ params }: Props) => {
           {page.image && (
             <Image
               className="object-cover object-left lg:object-center"
+              sizes={contentImageSizes}
               src={urlFor(page.image).url()}
               alt={page.title}
               fill

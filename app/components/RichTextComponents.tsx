@@ -3,6 +3,7 @@ import React from "react";
 import Link from "next/link";
 import Image from "next/image";
 import urlFor from "@/lib/urlFor";
+import { contentImageSizes } from "@/lib/contentImageSizes";
 
 import { getImageDimensions } from "@sanity/asset-utils";
 
@@ -12,6 +13,7 @@ const ImageComponent = ({ value }: any) => {
   return (
     <figure>
       <Image
+        sizes={contentImageSizes}
         src={urlFor(value).url()}
         alt={value.alt}
         loading="lazy"
