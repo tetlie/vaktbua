@@ -1,12 +1,12 @@
-import React from "react";
+import type { Globals } from "@/sanity.types";
 
 interface Props {
-  openingHours: OpeningHours;
+  openingHours: NonNullable<Globals["openingHours"]>;
 }
 
 interface Day {
   title: string;
-  hours: string;
+  hours?: string;
 }
 
 const OpeningHours = ({ openingHours }: Props) => {
@@ -33,7 +33,7 @@ const OpeningHours = ({ openingHours }: Props) => {
               className="flex justify-between py-1 border-b border-b-gray"
             >
               <span>{title}</span>
-              <span>{hours}</span>
+              <span>{hours?.trim() || "Stengt"}</span>
             </li>
           );
         })}

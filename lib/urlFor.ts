@@ -1,9 +1,9 @@
-import { client } from '../sanity/lib/client';
-import { createImageUrlBuilder } from '@sanity/image-url';
+import { client } from "../sanity/lib/client";
+import { createImageUrlBuilder, type SanityImageSource } from "@sanity/image-url";
 
 const builder = createImageUrlBuilder(client);
 
-function urlFor(source: any) {
+function urlFor(source: SanityImageSource) {
   return builder.image(source);
 }
 

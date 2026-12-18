@@ -3,25 +3,28 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "typegen": "sanity schema extract --enforce-required-fields --force && sanity typegen generate",
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "test": "node --test tests/*.test.mjs",
+    "typecheck": "next typegen && tsc --noEmit",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
   },
   "dependencies": {
+    "@date-fns/tz": "^1.5.0",
     "@portabletext/react": "^8.0.2",
     "@sanity/asset-utils": "^2.3.0",
     "@sanity/client": "^8.18.0",
     "@sanity/image-url": "^2.2.0",
     "@sanity/vision": "^7.1.0",
     "date-fns": "^4.4.0",
-    "moment": "^2.31.0",
-    "moment-timezone": "^0.6.6",
     "next": "16.5.3",
     "next-sanity": "^13.5.2",
     "react": "19.3.1",
     "react-dom": "19.3.1",
-    "react-icons": "^5.7.0",
     "sanity": "^7.1.0",
     "styled-components": "^6.7.0"
   },
@@ -32,7 +35,10 @@
     "autoprefixer": "^10.7.1",
     "eslint": "9.39.5",
     "eslint-config-next": "16.5.3",
+    "groq-js": "^2.0.4",
+    "jiti": "^2.7.0",
     "postcss": "^8.5.35",
+    "prettier": "3.10.3",
     "tailwindcss": "^3.4.19",
     "typescript": "6.0.3"
   },
