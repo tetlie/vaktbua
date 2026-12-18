@@ -1,7 +1,7 @@
 import { shareMetadata } from "@/lib/shareMetadata";
 import { groq } from "next-sanity";
 
-import React from "react";
+import { notFound } from "next/navigation";
 import { client } from "@/sanity/lib/client";
 import Image from "next/image";
 import urlFor from "@/lib/urlFor";
@@ -26,10 +26,11 @@ const query = groq`*[_type == "page" && slug.current == $slug][0]
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const page: Page = await client.fetch(query, { slug });
+  if (!page) notFound();
   return shareMetadata(
     `/${encodeURIComponent(page.slug.current)}`,
     page.title,
-    page.description,
+    page.description || `${page.title} – Vaktbua i Kristiansand`,
     page.image
   );
 }
@@ -50,6 +51,7 @@ export async function generateStaticParams() {
 const Page = async ({ params }: Props) => {
   const { slug } = await params;
   const page: Page = await client.fetch(query, { slug });
+  if (!page) notFound();
   return (
     <article>
       <PageTitle title={page.title} />

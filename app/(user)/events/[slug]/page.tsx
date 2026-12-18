@@ -1,6 +1,6 @@
 import { shareMetadata } from "@/lib/shareMetadata";
 import { groq } from "next-sanity";
-import React from "react";
+import { notFound } from "next/navigation";
 import { client } from "@/sanity/lib/client";
 import Image from "next/image";
 import urlFor from "@/lib/urlFor";
@@ -30,10 +30,13 @@ const query = groq`*[_type == "event" && slug.current == $slug][0]
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const event: Event = await client.fetch(query, { slug });
+  if (!event) notFound();
   return shareMetadata(
     `/events/${encodeURIComponent(event.slug.current)}`,
     event.title,
-    event.description,
+    [formatEventTime(event.dateTimeStart), "Vaktbua, Kristiansand", event.description]
+      .filter(Boolean)
+      .join(" · "),
     event.image
   );
 }
@@ -51,8 +54,9 @@ export async function generateStaticParams() {
   }));
 }
 
-function dateFormatter(date: any) {
+function formatEventTime(date: string) {
   const options: Intl.DateTimeFormatOptions = {
+    timeZone: "Europe/Oslo",
     year: "numeric",
     month: "long",
     day: "numeric",
@@ -65,6 +69,7 @@ function dateFormatter(date: any) {
 const Event = async ({ params }: Props) => {
   const { slug } = await params;
   const [event, globals] = await Promise.all([client.fetch<Event>(query, { slug }), getVenue()]);
+  if (!event) notFound();
   const venue = venueData(BASE_URL, globals?.title || "Vaktbua", globals?.contact?.address);
   const images = event.image?.asset
     ? [675, 900, 1200].map((height) => urlFor(event.image).size(1200, height).fit("crop").url())
@@ -104,7 +109,7 @@ const Event = async ({ params }: Props) => {
             ))}
           </div>
 
-          <p className="leading-0">{dateFormatter(event.dateTimeStart)}</p>
+          <p className="leading-0">{formatEventTime(event.dateTimeStart)}</p>
         </div>
         <div className="relative w-full mx-auto mt-5 overflow-hidden transition-transform duration-200 ease-out lg:mt-10 aspect-2/3 md:aspect-3/2 rounded-3xl">
           {event.image && (
