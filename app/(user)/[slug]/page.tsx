@@ -10,9 +10,9 @@ import { Metadata } from "next";
 import PageTitle from "@/app/components/PageTitle";
 
 type Props = {
-  params: {
+  params: Promise<{
     slug: string;
-  };
+  }>;
 };
 
 const query = groq`*[_type == "page" && slug.current == $slug][0]
@@ -22,7 +22,7 @@ const query = groq`*[_type == "page" && slug.current == $slug][0]
   `;
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { slug } = params;
+  const { slug } = await params;
   const page: Page = await client.fetch(query, { slug });
   const imageUrl: string = page.image ? urlFor(page.image).url() : "";
   return {
@@ -50,7 +50,8 @@ export async function generateStaticParams() {
   }));
 }
 
-const Page = async ({ params: { slug } }: Props) => {
+const Page = async ({ params }: Props) => {
+  const { slug } = await params;
   const page: Page = await client.fetch(query, { slug });
   return (
     <article>

@@ -4,7 +4,6 @@ import Link from "next/link";
 import Image from "next/image";
 import urlFor from "@/lib/urlFor";
 
-import urlBuilder from "@sanity/image-url";
 import { getImageDimensions } from "@sanity/asset-utils";
 
 // Barebones lazy-loaded image component
