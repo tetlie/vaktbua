@@ -14,7 +14,7 @@ export default async function EventArchive({ page }: { page: number }) {
   return (
     <div className="w-full">
       <EventList heading="Tidligere" events={events.slice(0, pageSize)} />
-      <nav aria-label="Arrangementsarkiv" className="flex justify-between text-lg lg:text-xl">
+      <nav aria-label="Arrangementsarkiv" className="type-label flex justify-between">
         {page > 1 && (
           <Link
             className="mt-5 hover:underline"

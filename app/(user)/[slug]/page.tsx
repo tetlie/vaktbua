@@ -43,9 +43,7 @@ const Page = async ({ params }: Props) => {
       <PageTitle title={page.title} />
       <section>
         <div className="mt-5 lg:mt-10">
-          <p className="tracking-tight font-normal leading-[0.96em] text-center text-black text-3xl md:text-4xl lg:text-5xl">
-            {page.description}
-          </p>
+          <p className="type-lead text-center">{page.description}</p>
         </div>
       </section>
       <section>

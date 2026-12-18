@@ -54,22 +54,18 @@ const Event = async ({ params }: Props) => {
       <PageTitle title={event.title} />
       <section>
         <div className="mt-5 lg:mt-10">
-          <p className="tracking-tight font-normal leading-[0.96em] text-center text-black text-3xl md:text-4xl lg:text-5xl">
-            {event.description}
-          </p>
+          <p className="type-lead text-center">{event.description}</p>
         </div>
         {event.ticketUrl && (
           <div className="mt-5 lg:mt-10">
             <Link href={event.ticketUrl} target="_blank">
-              <span className="block font-serif text-3xl font-bold tracking-tighter text-center text-black hover:underline md:text-4xl lg:text-5xl">
-                Billetter
-              </span>
+              <span className="type-section block text-center hover:underline">Billetter</span>
             </Link>
           </div>
         )}
       </section>
       <section className="mt-5 lg:mt-10">
-        <div className="flex flex-wrap gap-2 justify-between text-lg md:flex-nowrap md:gap-0 lg:text-xl">
+        <div className="type-meta flex flex-wrap gap-2 justify-between md:flex-nowrap md:gap-0">
           <div className="flex space-x-2">
             {event.categories?.filter(Boolean).map((category, i, arr) => (
               <span key={category._id}>
@@ -83,7 +79,7 @@ const Event = async ({ params }: Props) => {
             ))}
           </div>
 
-          <p className="leading-0">{formatEventTime(event.dateTimeStart)}</p>
+          <p>{formatEventTime(event.dateTimeStart)}</p>
         </div>
         {event.image?.asset && (
           <div className="relative w-full mx-auto mt-5 overflow-hidden transition-transform duration-200 ease-out lg:mt-10 aspect-2/3 md:aspect-3/2 rounded-3xl">

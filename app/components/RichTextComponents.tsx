@@ -40,33 +40,19 @@ export const RichTextComponents: PortableTextComponents<BlockContent[number]> = 
   },
   list: {
     bullet: ({ children }) => (
-      <ul className="ml-5 text-lg leading-snug list-disc lg:mt-10 md:text-xl lg:text-2xl">
-        {children}
-      </ul>
+      <ul className="type-body mt-5 ml-5 list-disc lg:mt-10">{children}</ul>
     ),
-    number: ({ children }) => <ol className="list-decimal mt-lg">{children}</ol>,
+    number: ({ children }) => (
+      <ol className="type-body mt-5 ml-5 list-decimal lg:mt-10">{children}</ol>
+    ),
   },
   block: {
-    normal: ({ children }) => (
-      <p className="mt-5 text-lg leading-snug lg:mt-10 md:text-xl lg:text-2xl">{children}</p>
-    ),
-    h2: ({ children }) => (
-      <h2 className="mt-5 tracking-tight font-normal leading-[0.96em] text-black text-3xl md:text-4xl lg:text-5xl">
-        {children}
-      </h2>
-    ),
-    h3: ({ children }) => (
-      <h3 className="mt-5 tracking-tight font-normal leading-[0.96em] text-black text-2xl md:text-3xl lg:text-4xl">
-        {children}
-      </h3>
-    ),
-    h4: ({ children }) => (
-      <h4 className="mt-5 tracking-tight font-normal leading-[0.96em] text-black text-xl md:text-2xl lg:text-3xl">
-        {children}
-      </h4>
-    ),
+    normal: ({ children }) => <p className="type-body mt-5 lg:mt-10">{children}</p>,
+    h2: ({ children }) => <h2 className="type-lead mt-5">{children}</h2>,
+    h3: ({ children }) => <h3 className="type-subheading mt-5">{children}</h3>,
+    h4: ({ children }) => <h4 className="type-minor-heading mt-5">{children}</h4>,
     blockquote: ({ children }) => (
-      <blockquote className="py-5 pl-5 mt-5 text-lg leading-snug border-l-2 border-l-black lg:mt-10 md:text-xl lg:text-2xl">
+      <blockquote className="type-body py-5 pl-5 mt-5 border-l-2 border-l-black lg:mt-10">
         {children}
       </blockquote>
     ),

@@ -21,18 +21,16 @@ const Header = ({ globals }: Props) => {
       <div className="flex items-start justify-between w-full">
         <div className="w-1/4">
           <Link href="/">
-            <p className="hover:underline text-lg text-left font-normal leading-[0.96em] tracking-tight  lg:text-xl">
-              Hjem
-            </p>
+            <p className="type-nav text-left hover:underline">Hjem</p>
           </Link>
         </div>
         <div className="px-5 grow">
-          <p className="font-serif text-xl font-normal leading-[0.96em] tracking-tighter text-center md:text-3xl lg:text-4xl">
+          <p className="type-greeting text-center">
             {openingHours && `I dag (${dayTitle}) er vi ${greeting}`}
           </p>
         </div>
         <nav className="w-1/4">
-          <ul className="lg:flex lg:justify-end lg:space-x-4 space-y-2 lg:space-y-0 text-lg font-normal text-right leading-[0.96em] tracking-tight lg:text-xl">
+          <ul className="type-nav text-right lg:flex lg:justify-end lg:space-x-4 space-y-2 lg:space-y-0">
             <li className="hover:underline">
               <Link href={`/${PATH_EVENTS}`}>Events</Link>
             </li>
