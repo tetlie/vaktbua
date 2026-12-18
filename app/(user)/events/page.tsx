@@ -1,3 +1,4 @@
+import { shareMetadata } from "@/lib/shareMetadata";
 import Image from "next/image";
 import EventList from "../../components/EventList";
 import { groq } from "next-sanity";
@@ -48,8 +49,8 @@ export default async function Events() {
   );
 }
 
-export const metadata = {
-  title: "Arrangementer",
-  description: "Se kommende konserter, klubbkvelder og tidligere arrangementer på Vaktbua i Kristiansand.",
-  alternates: { canonical: "/events" },
-};
+export const metadata = shareMetadata(
+  "/events",
+  "Arrangementer",
+  "Se kommende konserter, klubbkvelder og tidligere arrangementer på Vaktbua i Kristiansand."
+);

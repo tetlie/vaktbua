@@ -1,3 +1,4 @@
+import { shareMetadata } from "@/lib/shareMetadata";
 import { groq } from "next-sanity";
 import React from "react";
 import { client } from "@/sanity/lib/client";
@@ -7,7 +8,8 @@ import { PortableText } from "@portabletext/react";
 import { RichTextComponents } from "@/app/components/RichTextComponents";
 import BASE_URL from "@/lib/constants/baseUrl";
 import JsonLd from "@/app/components/JsonLd";
-import { eventData, imageAlt } from "@/lib/metadata";
+import { getVenue } from "@/sanity/lib/venue";
+import { eventData, imageAlt, venueData } from "@/lib/metadata";
 import type { Metadata } from "next";
 import PageTitle from "@/app/components/PageTitle";
 import Link from "next/link";
@@ -28,17 +30,12 @@ const query = groq`*[_type == "event" && slug.current == $slug][0]
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const event: Event = await client.fetch(query, { slug });
-  const imageUrl: string = event.image?.asset ? urlFor(event.image).url() : "";
-  return {
-    title: event.title,
-    description: event.description,
-    openGraph: {
-      images: imageUrl ? [{ url: imageUrl, alt: imageAlt(event.image, event.title) }] : [],
-    },
-    alternates: {
-      canonical: `/events/${event.slug.current}`,
-    },
-  };
+  return shareMetadata(
+    `/events/${encodeURIComponent(event.slug.current)}`,
+    event.title,
+    event.description,
+    event.image
+  );
 }
 
 export const revalidate = 60;
@@ -67,16 +64,14 @@ function dateFormatter(date: any) {
 
 const Event = async ({ params }: Props) => {
   const { slug } = await params;
-  const event: Event = await client.fetch(query, { slug });
+  const [event, globals] = await Promise.all([client.fetch<Event>(query, { slug }), getVenue()]);
+  const venue = venueData(BASE_URL, globals?.title || "Vaktbua", globals?.contact?.address);
+  const images = event.image?.asset
+    ? [675, 900, 1200].map((height) => urlFor(event.image).size(1200, height).fit("crop").url())
+    : undefined;
   return (
     <article>
-      <JsonLd
-        data={eventData(
-          BASE_URL,
-          event,
-          event.image?.asset ? urlFor(event.image).url() : undefined
-        )}
-      />
+      <JsonLd data={eventData(BASE_URL, event, venue, images)} />
       <PageTitle title={event.title} />
       <section>
         <div className="mt-5 lg:mt-10">

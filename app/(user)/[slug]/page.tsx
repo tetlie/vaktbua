@@ -1,3 +1,4 @@
+import { shareMetadata } from "@/lib/shareMetadata";
 import { groq } from "next-sanity";
 
 import React from "react";
@@ -25,17 +26,12 @@ const query = groq`*[_type == "page" && slug.current == $slug][0]
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const page: Page = await client.fetch(query, { slug });
-  const imageUrl: string = page.image?.asset ? urlFor(page.image).url() : "";
-  return {
-    title: page.title,
-    description: page.description,
-    openGraph: {
-      images: imageUrl ? [{ url: imageUrl, alt: imageAlt(page.image, page.title) }] : [],
-    },
-    alternates: {
-      canonical: `/${page.slug.current}`,
-    },
-  };
+  return shareMetadata(
+    `/${encodeURIComponent(page.slug.current)}`,
+    page.title,
+    page.description,
+    page.image
+  );
 }
 
 export const revalidate = 60;
