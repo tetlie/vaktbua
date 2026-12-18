@@ -13,7 +13,7 @@ const ImageComponent = ({ value }: any) => {
     <figure>
       <Image
         src={urlFor(value).url()}
-        alt={value.alt}
+        alt={value.alt?.trim() ?? ""}
         loading="lazy"
         width={width}
         height={height}

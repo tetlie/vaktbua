@@ -47,3 +47,9 @@ export default async function Events() {
     </div>
   );
 }
+
+export const metadata = {
+  title: "Arrangementer",
+  description: "Se kommende konserter, klubbkvelder og tidligere arrangementer på Vaktbua i Kristiansand.",
+  alternates: { canonical: "/events" },
+};

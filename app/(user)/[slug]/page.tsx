@@ -6,7 +6,8 @@ import Image from "next/image";
 import urlFor from "@/lib/urlFor";
 import { PortableText } from "@portabletext/react";
 import { RichTextComponents } from "@/app/components/RichTextComponents";
-import { Metadata } from "next";
+import { imageAlt } from "@/lib/metadata";
+import type { Metadata } from "next";
 import PageTitle from "@/app/components/PageTitle";
 
 type Props = {
@@ -24,12 +25,12 @@ const query = groq`*[_type == "page" && slug.current == $slug][0]
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const page: Page = await client.fetch(query, { slug });
-  const imageUrl: string = page.image ? urlFor(page.image).url() : "";
+  const imageUrl: string = page.image?.asset ? urlFor(page.image).url() : "";
   return {
     title: page.title,
     description: page.description,
     openGraph: {
-      images: [imageUrl],
+      images: imageUrl ? [{ url: imageUrl, alt: imageAlt(page.image, page.title) }] : [],
     },
     alternates: {
       canonical: `/${page.slug.current}`,
@@ -69,7 +70,7 @@ const Page = async ({ params }: Props) => {
             <Image
               className="object-cover object-left lg:object-center"
               src={urlFor(page.image).url()}
-              alt={page.title}
+              alt={imageAlt(page.image, page.title)}
               fill
             />
           )}
