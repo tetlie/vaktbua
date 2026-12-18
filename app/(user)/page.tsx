@@ -1,66 +1,38 @@
 import EventList from "../components/EventList";
-import { groq } from "next-sanity";
+import { homeQuery } from "@/sanity/queries/home";
 import { client } from "@/sanity/lib/client";
 import EventFeatured from "../components/EventFeatured";
 import OpeningHours from "../components/OpeningHours";
 import PageTitle from "../components/PageTitle";
 
-import moment from "moment";
-import { formatISO } from "date-fns";
-import "moment-timezone";
-
-const curWeekStart = moment().tz("Europe/Berlin").startOf("week").toDate();
-const curWeekEnd = moment().tz("Europe/Berlin").endOf("week").toDate();
-const nextWeekStart = moment().tz("Europe/Berlin").add(1, "weeks").startOf("week").toDate();
-const nextWeekEnd = moment().tz("Europe/Berlin").add(1, "weeks").endOf("week").toDate();
-
-const query = groq`{
-  "globals": *[_type == "globals"][0] {
-  ...,
-  },
-  "events": {
-    "next": *[_type == "event" && dateTimeStart >= now()] {
-      ...,
-      categories[]->
-    } | order(dateTimeStart asc) [0],
-    "currentWeek": *[_type == "event" && dateTimeStart >= "${formatISO(
-      curWeekStart
-    )}" && dateTimeStart <= "${formatISO(curWeekEnd)}"] {
-      ...,
-      categories[]->
-    } | order(dateTimeStart asc),
-    "nextWeek": *[_type == "event" && dateTimeStart >= "${formatISO(
-      nextWeekStart
-    )}" && dateTimeStart <= "${formatISO(nextWeekEnd)}"] {
-      ...,
-      categories[]->
-    } | order(dateTimeStart asc),
-  }
-}`;
+import { getGlobals } from "@/sanity/lib/documents";
+import { getWeekBounds } from "@/lib/dateFormatter";
 
 export const revalidate = 60;
 
 export default async function Home() {
-  const data = await client.fetch(query);
+  const [data, globals] = await Promise.all([
+    client.fetch(homeQuery, getWeekBounds()),
+    getGlobals(),
+  ]);
   const {
     events: { next: nextEvent, currentWeek: currentWeekEvents, nextWeek: nextWeekEvents },
-    globals,
   } = data;
 
   const eventsToList =
     currentWeekEvents.length > 0
       ? currentWeekEvents
       : nextWeekEvents.length > 0
-      ? nextWeekEvents
-      : null;
+        ? nextWeekEvents
+        : null;
 
   return (
     <div>
-      <PageTitle title={globals.title} />
+      <PageTitle title={globals?.title || "Vaktbua"} />
       <section className="">
         <div className="flex flex-col items-center justify-center w-full">
           <p className="tracking-tight font-normal leading-[0.96em] text-center text-black text-3xl md:text-4xl lg:text-5xl">
-            {globals.description}
+            {globals?.description}
           </p>
         </div>
       </section>
@@ -74,7 +46,7 @@ export default async function Home() {
           <div className="w-full">
             <EventList
               heading={
-                currentWeekEvents.length > 0 ? "Denne uken på Vaktbua" : "Neste uke på Vaktua"
+                currentWeekEvents.length > 0 ? "Denne uken på Vaktbua" : "Neste uke på Vaktbua"
               }
               events={eventsToList}
               seeAll
@@ -91,9 +63,11 @@ export default async function Home() {
       </section>
       <section className="mt-5 lg:mt-10">
         <div className="w-full">
-          <OpeningHours openingHours={globals.openingHours} />
+          {globals?.openingHours && <OpeningHours openingHours={globals.openingHours} />}
         </div>
       </section>
     </div>
   );
 }
+
+export const metadata = { alternates: { canonical: "/" } };

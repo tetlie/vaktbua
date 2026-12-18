@@ -1,0 +1,33 @@
+name: Quality checks
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run format:check
+      - run: npm run lint
+      - name: Verify generated Sanity types
+        env:
+          NEXT_PUBLIC_SANITY_PROJECT_ID: fixtures
+          NEXT_PUBLIC_SANITY_DATASET: test
+          SANITY_CLI_TELEMETRY_OPTOUT: "1"
+        run: |
+          npm run typegen
+          git diff --exit-code -- sanity.types.ts
+      - run: npm run typecheck
+      - run: npm test

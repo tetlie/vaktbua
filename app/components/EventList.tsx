@@ -1,11 +1,11 @@
-import React from "react";
-import ClientSideRoute from "./ClientSideRoute";
+import type { EventSummary } from "@/sanity/lib/documents";
+import Link from "next/link";
 import dateFormatter from "@/lib/dateFormatter";
 import { PATH_EVENTS } from "@/lib/constants/paths";
 
 type Props = {
   heading?: string;
-  events: Event[];
+  events: EventSummary[];
   seeAll?: boolean;
 };
 
@@ -16,47 +16,46 @@ const EventList = ({ heading = "Arrangementer", events, seeAll }: Props) => {
         {heading}
       </h2>
       <ul className="mt-5 lg:mt-10">
-        {events &&
-          events.map((event) => {
-            const isPastEvent = new Date(event.dateTimeStart) < new Date();
-            return (
-              <li
-                key={event._id}
-                className={`${
-                  isPastEvent && "opacity-60"
-                } py-1 transition-all ease-in-out border-b hover:bg-gray hover:text-black border-b-gray group`}
-              >
-                <ClientSideRoute route={`/${PATH_EVENTS}/${event.slug.current}`}>
-                  <div className="flex justify-between text-lg lg:text-xl">
-                    <h3 className="leading-snug truncate">{event.title}</h3>
-                    <div className="flex items-center space-x-4">
-                      <div className="flex flex-wrap space-x-2">
-                        {event.categories &&
-                          event.categories.map((category) => (
-                            <span
-                              key={`${event._id}-${category._id}`}
-                              className="block px-2 py-0.5 text-sm border border-gray group-hover:border-black tag rounded-3xl"
-                            >
-                              {category.title}
-                            </span>
-                          ))}
-                      </div>
-                      <p className="leading-snug text-right">
-                        {dateFormatter(event.dateTimeStart)}
-                      </p>
+        {events.map((event) => {
+          return (
+            <li
+              key={event._id}
+              className={`${
+                event.isPast ? "opacity-60" : ""
+              } py-3 md:py-1 transition-all ease-in-out border-b hover:bg-gray hover:text-black border-b-gray group`}
+            >
+              <Link href={`/${PATH_EVENTS}/${event.slug.current}`}>
+                <div className="flex flex-col gap-1.5 md:gap-0 md:flex-row md:justify-between text-lg lg:text-xl">
+                  <h3 className="leading-snug [overflow-wrap:anywhere] md:truncate">
+                    {event.title}
+                  </h3>
+                  <div className="flex items-center flex-wrap justify-between gap-2 text-base md:flex-nowrap md:gap-4 md:text-lg lg:text-xl">
+                    <div className="flex flex-wrap gap-2">
+                      {event.categories?.filter(Boolean).map((category) => (
+                        <span
+                          key={`${event._id}-${category._id}`}
+                          className="block px-2 py-0.5 text-sm border border-gray group-hover:border-black tag rounded-3xl"
+                        >
+                          {category.title}
+                        </span>
+                      ))}
                     </div>
+                    <p className="ml-auto leading-snug text-right whitespace-nowrap">
+                      {dateFormatter(event.dateTimeStart)}
+                    </p>
                   </div>
-                </ClientSideRoute>
-              </li>
-            );
-          })}
+                </div>
+              </Link>
+            </li>
+          );
+        })}
       </ul>
       {seeAll && (
-        <ClientSideRoute route={`/${PATH_EVENTS}`}>
+        <Link href={`/${PATH_EVENTS}`}>
           <p className="mt-5 text-lg text-center hover:underline lg:mt-10 lg:text-xl">
             Se alle arrangementer
           </p>
-        </ClientSideRoute>
+        </Link>
       )}
     </div>
   );
