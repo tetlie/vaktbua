@@ -10,9 +10,9 @@ import PageTitle from "@/app/components/PageTitle";
 import Link from "next/link";
 
 type Props = {
-  params: {
+  params: Promise<{
     slug: string;
-  };
+  }>;
 };
 
 const query = groq`*[_type == "event" && slug.current == $slug][0]
@@ -23,7 +23,7 @@ const query = groq`*[_type == "event" && slug.current == $slug][0]
   `;
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { slug } = params;
+  const { slug } = await params;
   const event: Event = await client.fetch(query, { slug });
   const imageUrl: string = event.image ? urlFor(event.image).url() : "";
   return {
@@ -62,7 +62,8 @@ function dateFormatter(date: any) {
   return new Date(date).toLocaleDateString("no-NO", options);
 }
 
-const Event = async ({ params: { slug } }: Props) => {
+const Event = async ({ params }: Props) => {
+  const { slug } = await params;
   const event: Event = await client.fetch(query, { slug });
   return (
     <article>

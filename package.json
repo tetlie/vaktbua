@@ -6,35 +6,46 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "eslint ."
   },
   "dependencies": {
-    "@portabletext/react": "^3.0.4",
-    "@sanity/client": "^6.1.7",
-    "@sanity/image-url": "^1.0.2",
-    "@sanity/vision": "^3.14.3",
-    "@types/node": "20.4.2",
-    "@types/react": "18.2.15",
-    "@types/react-dom": "18.2.7",
-    "eslint": "8.45.0",
-    "eslint-config-next": "13.4.10",
-    "moment": "^2.29.4",
-    "moment-timezone": "^0.5.43",
-    "next-sanity": "^5.1.2",
-    "react": "18.2.0",
-    "react-dom": "18.2.0",
-    "react-icons": "^4.11.0",
-    "react-portable-text": "^0.6.0",
-    "sanity": "^3.14.3",
-    "styled-components": "^5.3.11",
-    "typescript": "5.1.6"
+    "@portabletext/react": "^8.0.2",
+    "@sanity/asset-utils": "^2.3.0",
+    "@sanity/client": "^8.18.0",
+    "@sanity/image-url": "^2.2.0",
+    "@sanity/vision": "^7.1.0",
+    "date-fns": "^4.4.0",
+    "moment": "^2.31.0",
+    "moment-timezone": "^0.6.6",
+    "next": "16.5.3",
+    "next-sanity": "^13.5.2",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-icons": "^5.7.0",
+    "sanity": "^7.1.0",
+    "styled-components": "^6.7.0"
   },
   "devDependencies": {
-    "autoprefixer": "^10.4.14",
-    "postcss": "^8.4.26",
-    "tailwindcss": "^3.3.3"
+    "@types/node": "24.19.5",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "autoprefixer": "^10.7.1",
+    "eslint": "9.39.5",
+    "eslint-config-next": "16.5.3",
+    "postcss": "^8.5.35",
+    "tailwindcss": "^3.4.19",
+    "typescript": "6.0.3"
   },
   "engines": {
     "node": "24.x"
+  },
+  "overrides": {
+    "@vercel/frameworks@3.35.2": {
+      "js-yaml": "^3.15.2",
+      "smol-toml": "^1.9.1"
+    },
+    "@oclif/core@4.14.0": {
+      "minimatch": "^11.0.18"
+    }
   }
 }
